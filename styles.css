@@ -1,0 +1,923 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --bg-dark: #111827;
+    --bg-secondary: #1f2937;
+    --bg-tertiary: #374151;
+    --text-primary: #f3f4f6;
+    --text-secondary: #d1d5db;
+    --text-muted: #9ca3af;
+    --border: #4b5563;
+    --up: #10b981;
+    --down: #ef4444;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    overflow: hidden;
+}
+
+.app {
+    display: flex;
+    height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 250px;
+    background-color: var(--bg-secondary);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    padding: 20px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+.logo h1 {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.nav-menu {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+    font-size: 14px;
+    font-weight: 400;
+}
+
+.nav-item:hover {
+    background-color: var(--bg-tertiary);
+    color: var(--text-primary);
+}
+
+.nav-item.active {
+    background-color: var(--primary);
+    color: white;
+}
+
+.nav-item .icon {
+    display: none;
+}
+
+.settings {
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.api-config {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.api-config label {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.api-config input {
+    padding: 8px 12px;
+    background-color: var(--bg-tertiary);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text-primary);
+    font-size: 12px;
+}
+
+.api-config button {
+    padding: 8px 12px;
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+}
+
+.api-config button:hover {
+    background-color: var(--primary-hover);
+}
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    display: flex;
+    overflow: hidden;
+}
+
+.view {
+    display: none;
+    flex: 1;
+    flex-direction: column;
+    overflow-y: auto;
+    padding: 30px;
+}
+
+.view.active {
+    display: flex;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    gap: 20px;
+}
+
+.header h2 {
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.search-box {
+    flex: 1;
+    max-width: 400px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 12px 16px;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text-primary);
+    font-size: 14px;
+}
+
+.search-box input::placeholder {
+    color: var(--text-muted);
+}
+
+/* Portfolio Summary */
+.portfolio-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 30px;
+}
+
+.summary-card {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.summary-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+.summary-value {
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.summary-change {
+    font-size: 13px;
+    color: var(--up);
+}
+
+.summary-change.negative {
+    color: var(--down);
+}
+
+.action-btn {
+    width: 100%;
+    padding: 10px 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 500;
+    margin-top: 10px;
+    transition: all 0.2s ease;
+    font-size: 13px;
+}
+
+.action-btn.primary {
+    background-color: var(--primary);
+    color: white;
+}
+
+.action-btn.primary:hover {
+    background-color: var(--primary-hover);
+}
+
+/* Sections */
+.section {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.section h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+/* Holdings List */
+.holdings-list {
+    display: grid;
+    gap: 12px;
+}
+
+.holding-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px;
+    background-color: var(--bg-tertiary);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 1px solid var(--border);
+}
+
+.holding-item:hover {
+    background-color: #4b5563;
+}
+
+.holding-info {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.holding-symbol {
+    font-weight: 600;
+    font-size: 15px;
+    min-width: 80px;
+}
+
+.holding-details {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.holding-qty {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.holding-value {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    text-align: right;
+}
+
+.holding-value-amount {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.holding-value-gain {
+    font-size: 12px;
+}
+
+.holding-value-gain.positive {
+    color: var(--up);
+}
+
+.holding-value-gain.negative {
+    color: var(--down);
+}
+
+.holding-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.holding-actions button {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.holding-actions .buy-more {
+    background-color: var(--primary);
+    color: white;
+}
+
+.holding-actions .buy-more:hover {
+    background-color: var(--primary-hover);
+}
+
+.holding-actions .sell {
+    background-color: var(--danger);
+    color: white;
+}
+
+.holding-actions .sell:hover {
+    background-color: #dc2626;
+}
+
+/* Market List */
+.market-list {
+    display: grid;
+    gap: 12px;
+}
+
+.stock-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.stock-item:hover {
+    border-color: var(--primary);
+}
+
+.stock-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.stock-symbol {
+    font-weight: 600;
+    font-size: 14px;
+    min-width: 80px;
+}
+
+.stock-details {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.stock-name {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.stock-price-section {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-left: auto;
+    margin-right: 20px;
+}
+
+.stock-current-price {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.stock-change {
+    font-size: 13px;
+    font-weight: 500;
+    min-width: 60px;
+}
+
+.stock-change.positive {
+    color: var(--up);
+}
+
+.stock-change.negative {
+    color: var(--down);
+}
+
+.stock-watchlist-btn {
+    padding: 8px 12px;
+    background-color: transparent;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: all 0.2s ease;
+}
+
+.stock-watchlist-btn.added {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    color: white;
+}
+
+.stock-trade-btn {
+    padding: 8px 16px;
+    background-color: var(--primary);
+    border: none;
+    color: white;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    font-size: 13px;
+}
+
+.stock-trade-btn:hover {
+    background-color: var(--primary-hover);
+}
+
+/* Portfolio Stats */
+.portfolio-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 16px;
+    text-align: center;
+}
+
+.stat-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.stat-value {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* Portfolio Table */
+.portfolio-table {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.table-header {
+    display: grid;
+    grid-template-columns: 1fr 0.8fr 1fr 1fr 1fr 1fr 1fr;
+    gap: 16px;
+    padding: 16px;
+    background-color: var(--bg-tertiary);
+    font-weight: 600;
+    font-size: 12px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+}
+
+.table-row {
+    display: grid;
+    grid-template-columns: 1fr 0.8fr 1fr 1fr 1fr 1fr 1fr;
+    gap: 16px;
+    padding: 16px;
+    border-top: 1px solid var(--border);
+    align-items: center;
+}
+
+.table-row:hover {
+    background-color: var(--bg-tertiary);
+}
+
+.table-value {
+    font-weight: 600;
+}
+
+.table-gain.positive {
+    color: var(--up);
+}
+
+.table-gain.negative {
+    color: var(--down);
+}
+
+.table-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.table-actions button {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.table-actions .sell-btn {
+    background-color: var(--danger);
+    color: white;
+}
+
+.table-actions .sell-btn:hover {
+    background-color: #dc2626;
+}
+
+/* Watchlist */
+.watchlist-container {
+    display: grid;
+    gap: 12px;
+}
+
+.watchlist-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.watchlist-info {
+    flex: 1;
+}
+
+.watchlist-symbol {
+    font-weight: 700;
+    font-size: 16px;
+    margin-bottom: 4px;
+}
+
+.watchlist-price {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.watchlist-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.watchlist-actions button {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.watchlist-remove-btn {
+    background-color: var(--danger);
+    color: white;
+}
+
+.watchlist-remove-btn:hover {
+    background-color: #dc2626;
+}
+
+.watchlist-trade-btn {
+    background-color: var(--primary);
+    color: white;
+}
+
+.watchlist-trade-btn:hover {
+    background-color: var(--primary-hover);
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.7);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    width: 90%;
+    max-width: 400px;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px;
+    border-bottom: 1px solid var(--border);
+}
+
+.modal-header h3 {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 20px;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.modal-close:hover {
+    color: var(--text-primary);
+}
+
+.modal-body {
+    padding: 16px;
+}
+
+.stock-info {
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+.stock-info .stock-name {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.stock-info .stock-price {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 6px;
+    color: var(--text-secondary);
+}
+
+.form-group input {
+    width: 100%;
+    padding: 10px;
+    background-color: var(--bg-tertiary);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--text-primary);
+    font-size: 13px;
+}
+
+.quantity-input {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.quantity-input button {
+    width: 36px;
+    height: 36px;
+    background-color: var(--bg-tertiary);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--text-primary);
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.2s ease;
+}
+
+.quantity-input button:hover {
+    background-color: var(--primary);
+    border-color: var(--primary);
+}
+
+.quantity-input input {
+    flex: 1;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.total-cost {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.trade-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.btn-trade {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 13px;
+    transition: all 0.2s ease;
+}
+
+.btn-trade.buy {
+    background-color: var(--primary);
+    color: white;
+}
+
+.btn-trade.buy:hover {
+    background-color: var(--primary-hover);
+}
+
+.btn-trade.sell {
+    background-color: var(--down);
+    color: white;
+}
+
+.btn-trade.sell:hover {
+    background-color: #dc2626;
+}
+
+.btn-trade.cancel {
+    background-color: var(--bg-tertiary);
+    color: var(--text-secondary);
+}
+
+.btn-trade.cancel:hover {
+    background-color: #4b5563;
+}
+
+/* Notification */
+.notification {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    max-width: 350px;
+    padding: 14px 16px;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--text-primary);
+    z-index: 2000;
+    opacity: 0;
+    transform: translateX(500px);
+    transition: all 0.2s ease;
+    font-size: 13px;
+}
+
+.notification.show {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.notification.success {
+    border-color: var(--up);
+    background-color: rgba(16, 185, 129, 0.1);
+    color: var(--up);
+}
+
+.notification.error {
+    border-color: var(--down);
+    background-color: rgba(239, 68, 68, 0.1);
+    color: var(--down);
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+.loading {
+    text-align: center;
+    padding: 40px;
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .app {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        flex-direction: row;
+        align-items: center;
+        padding: 10px 20px;
+        overflow-x: auto;
+    }
+
+    .logo {
+        margin-bottom: 0;
+        padding-bottom: 0;
+        border-bottom: none;
+    }
+
+    .nav-menu {
+        flex-direction: row;
+        gap: 16px;
+        margin: 0 auto;
+    }
+
+    .settings {
+        display: none;
+    }
+
+    .main-content {
+        flex-direction: column;
+    }
+
+    .table-header,
+    .table-row {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .col-avg,
+    .col-current {
+        display: none;
+    }
+}

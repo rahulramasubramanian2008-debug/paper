@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paper Trading</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h1>TradeDemo</h1>
+            </div>
+            <nav class="nav-menu">
+                <button class="nav-item active" data-view="dashboard">Dashboard</button>
+                <button class="nav-item" data-view="market">Market</button>
+                <button class="nav-item" data-view="portfolio">Portfolio</button>
+                <button class="nav-item" data-view="watchlist">Watchlist</button>
+            </nav>
+            <div class="settings">
+                <div class="api-config">
+                    <label for="apiKey">API Key</label>
+                    <input type="password" id="apiKey" placeholder="Enter key">
+                    <button id="saveApiKey">Save</button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard View -->
+            <section id="dashboard" class="view active">
+                <div class="header">
+                    <h2>Dashboard</h2>
+                </div>
+
+                <!-- Portfolio Summary -->
+                <div class="portfolio-summary">
+                    <div class="summary-card">
+                        <div class="summary-label">Wallet Balance</div>
+                        <div class="summary-value">₹<span id="walletAmount">100000</span></div>
+                        <button class="action-btn primary" id="addFunds">Add Funds</button>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-label">Portfolio Value</div>
+                        <div class="summary-value">₹<span id="portfolioValue">0</span></div>
+                        <div class="summary-change" id="portfolioChange">0%</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-label">Total Return</div>
+                        <div class="summary-value" id="totalReturn">₹0</div>
+                        <div class="summary-change" id="returnPercent">0%</div>
+                    </div>
+                </div>
+
+                <!-- Holdings -->
+                <div class="section">
+                    <h3>Your Holdings</h3>
+                    <div class="holdings-list" id="holdingsList">
+                        <div class="empty-state">
+                            <p>No holdings yet. Start trading!</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Market View -->
+            <section id="market" class="view">
+                <div class="header">
+                    <h2>Market</h2>
+                    <div class="search-box">
+                        <input type="text" id="searchStocks" placeholder="Search stocks...">
+                    </div>
+                </div>
+
+                <div class="market-list" id="marketList">
+                    <div class="loading">Loading market data...</div>
+                </div>
+            </section>
+
+            <!-- Portfolio View -->
+            <section id="portfolio" class="view">
+                <div class="header">
+                    <h2>Portfolio</h2>
+                </div>
+
+                <div class="portfolio-stats">
+                    <div class="stat-card">
+                        <div class="stat-label">Total Invested</div>
+                        <div class="stat-value">₹<span id="totalInvested">0</span></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Current Value</div>
+                        <div class="stat-value">₹<span id="currentValue">0</span></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Profit/Loss</div>
+                        <div class="stat-value" id="profitLoss">₹0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Return %</div>
+                        <div class="stat-value" id="returnPercentPortfolio">0%</div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>All Holdings</h3>
+                    <div class="portfolio-table">
+                        <div class="table-header">
+                            <div class="col-symbol">Symbol</div>
+                            <div class="col-qty">Qty</div>
+                            <div class="col-avg">Avg Price</div>
+                            <div class="col-current">Current</div>
+                            <div class="col-gain">Gain/Loss</div>
+                            <div class="col-value">Value</div>
+                            <div class="col-action">Action</div>
+                        </div>
+                        <div id="portfolioList"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Watchlist View -->
+            <section id="watchlist" class="view">
+                <div class="header">
+                    <h2>Watchlist</h2>
+                </div>
+
+                <div class="watchlist-container" id="watchlistContainer">
+                    <div class="empty-state">
+                        <p>No stocks in watchlist. Add from market!</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+            <!-- Trading Modal -->
+            <div id="tradingModal" class="modal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3 id="modalTitle">Buy Stock</h3>
+                        <button class="modal-close">X</button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="stock-info">
+                            <div class="stock-name" id="modalStockName">RELIANCE</div>
+                            <div class="stock-price">₹<span id="modalStockPrice">2500</span></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Quantity</label>
+                            <div class="quantity-input">
+                                <button id="decreaseQty">-</button>
+                                <input type="number" id="qty" value="1" min="1">
+                                <button id="increaseQty">+</button>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Total Cost</label>
+                            <div class="total-cost">₹<span id="totalCost">0</span></div>
+                        </div>
+
+                        <div class="trade-actions">
+                            <button id="buyBtn" class="btn-trade buy">Buy</button>
+                            <button id="sellBtn" class="btn-trade sell" style="display:none;">Sell</button>
+                            <button class="btn-trade cancel">Cancel</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+    <!-- Add Funds Modal -->
+    <div id="addFundsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add Funds</h3>
+                <button class="modal-close">X</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Amount to Add</label>
+                    <input type="number" id="fundsAmount" placeholder="Enter amount" min="100">
+                </div>
+                <div class="trade-actions">
+                    <button id="confirmAddFunds" class="btn-trade buy">Add Funds</button>
+                    <button class="btn-trade cancel">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div id="notification" class="notification"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
